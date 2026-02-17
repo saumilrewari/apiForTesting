@@ -1,0 +1,16 @@
+{
+  "name": "api-for-testing",
+  "version": "1.0.0",
+  "description": "Practice REST API with all HTTP methods for QA testing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["api", "testing", "rest", "qa"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

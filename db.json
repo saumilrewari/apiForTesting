@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "role": "Admin"
+    },
+    {
+      "id": 2,
+      "name": "Bob Smith",
+      "email": "bob@example.com",
+      "role": "User"
+    },
+    {
+      "id": 3,
+      "name": "Carol Williams",
+      "email": "carol@example.com",
+      "role": "User"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Widget A",
+      "price": 29.99,
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "Widget B",
+      "price": 49.99,
+      "inStock": false
+    }
+  ]
+}

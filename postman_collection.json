@@ -1,0 +1,192 @@
+{
+  "info": {
+    "name": "API For Testing - All HTTP Methods",
+    "description": "Practice collection covering GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "GET",
+      "item": [
+        {
+          "name": "GET All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users",
+            "description": "Retrieve all users from the API"
+          }
+        },
+        {
+          "name": "GET User by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/1",
+            "description": "Retrieve a single user by ID"
+          }
+        },
+        {
+          "name": "GET All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products",
+            "description": "Retrieve all products"
+          }
+        },
+        {
+          "name": "GET 404 - Not Found",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/999",
+            "description": "Test 404 response for non-existent resource"
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST",
+      "item": [
+        {
+          "name": "POST Create User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"newuser@example.com\",\n  \"role\": \"User\"\n}"
+            },
+            "description": "Create a new user. Returns 201 Created."
+          }
+        },
+        {
+          "name": "POST Create Product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/products",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Widget C\",\n  \"price\": 19.99,\n  \"inStock\": true\n}"
+            },
+            "description": "Create a new product"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT",
+      "item": [
+        {
+          "name": "PUT Replace User",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/users/1",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Updated\",\n  \"email\": \"alice.updated@example.com\",\n  \"role\": \"SuperAdmin\"\n}"
+            },
+            "description": "Full replace - overwrites entire resource. All fields required."
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH",
+      "item": [
+        {
+          "name": "PATCH Update User (Partial)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/1",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice.new@example.com\"\n}"
+            },
+            "description": "Partial update - only changes specified fields. Others remain unchanged."
+          }
+        },
+        {
+          "name": "PATCH Update Product Stock",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/products/2",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inStock\": true\n}"
+            },
+            "description": "Update only the inStock field"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE",
+      "item": [
+        {
+          "name": "DELETE User",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/3",
+            "description": "Delete a user. Returns the deleted object. Use a user you created for practice."
+          }
+        },
+        {
+          "name": "DELETE 404 - Not Found",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/999",
+            "description": "Test 404 when deleting non-existent resource"
+          }
+        }
+      ]
+    },
+    {
+      "name": "HEAD",
+      "item": [
+        {
+          "name": "HEAD All Users",
+          "request": {
+            "method": "HEAD",
+            "url": "{{baseUrl}}/users",
+            "description": "Same as GET but returns only headers, no body. Check X-Total-Count header."
+          }
+        },
+        {
+          "name": "HEAD User by ID",
+          "request": {
+            "method": "HEAD",
+            "url": "{{baseUrl}}/users/1",
+            "description": "Check if resource exists without fetching body"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OPTIONS",
+      "item": [
+        {
+          "name": "OPTIONS Users Collection",
+          "request": {
+            "method": "OPTIONS",
+            "url": "{{baseUrl}}/users",
+            "description": "Returns allowed methods (Allow header). Used for CORS preflight."
+          }
+        },
+        {
+          "name": "OPTIONS User by ID",
+          "request": {
+            "method": "OPTIONS",
+            "url": "{{baseUrl}}/users/1",
+            "description": "Returns allowed methods for single resource"
+          }
+        }
+      ]
+    }
+  ]
+}
